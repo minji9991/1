@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <title>좌표평면</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 30px;
+      background-color: #ffffff;
+      font-family: "Times New Roman", serif;
+    }
+
+    .coordinate-plane {
+      background-color: white;
+      display: block;
+      margin: 0 auto;
+    }
+
+    .grid-line {
+      stroke: #d9d9d9;
+      stroke-width: 1;
+    }
+
+    .axis {
+      stroke: #000000;
+      stroke-width: 2.5;
+    }
+
+    .label {
+      font-size: 14px;
+      fill: #000000;
+    }
+
+    .axis-label {
+      font-size: 18px;
+      fill: #000000;
+      font-style: italic;
+    }
+
+    .origin-label {
+      font-size: 16px;
+      fill: #000000;
+      font-style: normal;
+      font-family: "Times New Roman", serif;
+    }
+  </style>
+</head>
+<body>
+
+<svg
+  class="coordinate-plane"
+  width="620"
+  height="620"
+  viewBox="0 0 620 620"
+  xmlns="http://www.w3.org/2000/svg"
+>
+  <defs>
+    <marker
+      id="arrow-x"
+      markerWidth="10"
+      markerHeight="10"
+      refX="8"
+      refY="5"
+      orient="auto"
+      markerUnits="strokeWidth"
+    >
+      <path d="M 0 0 L 10 5 L 0 10 Z" fill="#000000" />
+    </marker>
+
+    <marker
+      id="arrow-y"
+      markerWidth="10"
+      markerHeight="10"
+      refX="8"
+      refY="5"
+      orient="auto"
+      markerUnits="strokeWidth"
+    >
+      <path d="M 0 0 L 10 5 L 0 10 Z" fill="#000000" />
+    </marker>
+  </defs>
+
+  <!-- 격자 -->
+  <g id="grid">
+    <!-- 세로 격자선 -->
+    <line class="grid-line" x1="30" y1="30" x2="30" y2="590" />
+    <line class="grid-line" x1="58" y1="30" x2="58" y2="590" />
+    <line class="grid-line" x1="86" y1="30" x2="86" y2="590" />
+    <line class="grid-line" x1="114" y1="30" x2="114" y2="590" />
+    <line class="grid-line" x1="142" y1="30" x2="142" y2="590" />
+    <line class="grid-line" x1="170" y1="30" x2="170" y2="590" />
+    <line class="grid-line" x1="198" y1="30" x2="198" y2="590" />
+    <line class="grid-line" x1="226" y1="30" x2="226" y2="590" />
+    <line class="grid-line" x1="254" y1="30" x2="254" y2="590" />
+    <line class="grid-line" x1="282" y1="30" x2="282" y2="590" />
+    <line class="grid-line" x1="310" y1="30" x2="310" y2="590" />
+    <line class="grid-line" x1="338" y1="30" x2="338" y2="590" />
+    <line class="grid-line" x1="366" y1="30" x2="366" y2="590" />
+    <line class="grid-line" x1="394" y1="30" x2="394" y2="590" />
+    <line class="grid-line" x1="422" y1="30" x2="422" y2="590" />
+    <line class="grid-line" x1="450" y1="30" x2="450" y2="590" />
+    <line class="grid-line" x1="478" y1="30" x2="478" y2="590" />
+    <line class="grid-line" x1="506" y1="30" x2="506" y2="590" />
+    <line class="grid-line" x1="534" y1="30" x2="534" y2="590" />
+    <line class="grid-line" x1="562" y1="30" x2="562" y2="590" />
+    <line class="grid-line" x1="590" y1="30" x2="590" y2="590" />
+
+    <!-- 가로 격자선 -->
+    <line class="grid-line" x1="30" y1="30" x2="590" y2="30" />
+    <line class="grid-line" x1="30" y1="58" x2="590" y2="58" />
+    <line class="grid-line" x1="30" y1="86" x2="590" y2="86" />
+    <line class="grid-line" x1="30" y1="114" x2="590" y2="114" />
+    <line class="grid-line" x1="30" y1="142" x2="590" y2="142" />
+    <line class="grid-line" x1="30" y1="170" x2="590" y2="170" />
+    <line class="grid-line" x1="30" y1="198" x2="590" y2="198" />
+    <line class="grid-line" x1="30" y1="226" x2="590" y2="226" />
+    <line class="grid-line" x1="30" y1="254" x2="590" y2="254" />
+    <line class="grid-line" x1="30" y1="282" x2="590" y2="282" />
+    <line class="grid-line" x1="30" y1="310" x2="590" y2="310" />
+    <line class="grid-line" x1="30" y1="338" x2="590" y2="338" />
+    <line class="grid-line" x1="30" y1="366" x2="590" y2="366" />
+    <line class="grid-line" x1="30" y1="394" x2="590" y2="394" />
+    <line class="grid-line" x1="30" y1="422" x2="590" y2="422" />
+    <line class="grid-line" x1="30" y1="450" x2="590" y2="450" />
+    <line class="grid-line" x1="30" y1="478" x2="590" y2="478" />
+    <line class="grid-line" x1="30" y1="506" x2="590" y2="506" />
+    <line class="grid-line" x1="30" y1="534" x2="590" y2="534" />
+    <line class="grid-line" x1="30" y1="562" x2="590" y2="562" />
+    <line class="grid-line" x1="30" y1="590" x2="590" y2="590" />
+  </g>
+
+  <!-- 축 -->
+  <g id="axes">
+    <line
+      class="axis"
+      x1="30"
+      y1="310"
+      x2="590"
+      y2="310"
+      marker-end="url(#arrow-x)"
+    />
+
+    <line
+      class="axis"
+      x1="310"
+      y1="590"
+      x2="310"
+      y2="30"
+      marker-end="url(#arrow-y)"
+    />
+  </g>
+
+  <!-- x축 숫자: -9 ~ 9, 0 제외 -->
+  <g id="x-labels" class="label" text-anchor="middle">
+    <text x="58" y="328">−9</text>
+    <text x="86" y="328">−8</text>
+    <text x="114" y="328">−7</text>
+    <text x="142" y="328">−6</text>
+    <text x="170" y="328">−5</text>
+    <text x="198" y="328">−4</text>
+    <text x="226" y="328">−3</text>
+    <text x="254" y="328">−2</text>
+    <text x="282" y="328">−1</text>
+
+    <text x="338" y="328">1</text>
+    <text x="366" y="328">2</text>
+    <text x="394" y="328">3</text>
+    <text x="422" y="328">4</text>
+    <text x="450" y="328">5</text>
+    <text x="478" y="328">6</text>
+    <text x="506" y="328">7</text>
+    <text x="534" y="328">8</text>
+    <text x="562" y="328">9</text>
+  </g>
+
+  <!-- y축 숫자: -9 ~ 9, 0 제외 -->
+  <g id="y-labels" class="label" text-anchor="end" dominant-baseline="middle">
+    <text x="296" y="562">−9</text>
+    <text x="296" y="534">−8</text>
+    <text x="296" y="506">−7</text>
+    <text x="296" y="478">−6</text>
+    <text x="296" y="450">−5</text>
+    <text x="296" y="422">−4</text>
+    <text x="296" y="394">−3</text>
+    <text x="296" y="366">−2</text>
+    <text x="296" y="338">−1</text>
+
+    <text x="296" y="282">1</text>
+    <text x="296" y="254">2</text>
+    <text x="296" y="226">3</text>
+    <text x="296" y="198">4</text>
+    <text x="296" y="170">5</text>
+    <text x="296" y="142">6</text>
+    <text x="296" y="114">7</text>
+    <text x="296" y="86">8</text>
+    <text x="296" y="58">9</text>
+  </g>
+
+  <!-- 원점 O -->
+  <text
+    class="origin-label"
+    x="298"
+    y="324"
+    text-anchor="end"
+    dominant-baseline="middle"
+  >
+    O
+  </text>
+
+  <!-- 축 이름 -->
+  <text
+    class="axis-label"
+    x="584"
+    y="333"
+    text-anchor="middle"
+  >
+    x
+  </text>
+
+  <text
+    class="axis-label"
+    x="294"
+    y="42"
+    text-anchor="middle"
+  >
+    y
+  </text>
+</svg>
+
+</body>
+</html>
